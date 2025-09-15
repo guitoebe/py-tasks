@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Tarefas{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <h4>Adicionar tarefa</h4>
+        <form method="POST" action="{{ url_for('index') }}">
+            <div class="mb-3">
+                <label for="descricao" class="form-label">Descrição</label>
+                <input type="text" class="form-control" id="descricao" name="descricao" placeholder="Ex: Comprar leite">
+            </div>
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <h4>Minhas tarefas</h4>
+        {% if tarefas %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Descrição</th>
+                    <th>Criada</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in tarefas %}
+                <tr>
+                    <td>{{ t.descricao }}</td>
+                    <td>{{ t.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edit', tarefa_id=t.id) }}">Editar</a>
+                        <form method="POST" action="{{ url_for('delete', tarefa_id=t.id) }}" style="display:inline-block" onsubmit="return confirm('Excluir tarefa?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>Nenhuma tarefa cadastrada.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
